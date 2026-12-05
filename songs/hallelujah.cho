@@ -1,0 +1,65 @@
+{title: Hallelujah}
+{artist: Leonard Cohen}
+{key: C/Am}
+{time: 6/8}
+{tempo: 60}
+
+{meta: form I/4 V1/15 C/11 V2/15 C/11 }
+
+
+{start_of_intro}
+[C]
+[Am]
+[C]
+[Am] ~~~~~ I've
+{end_of_intro}
+
+{start_of_verse: Verse 1}
+[C] <5> heard there was a
+[Am] secret chord that
+[C] David played, and it
+[Am] pleased the Lord, but
+[F] you don't__ really
+[G] care for music
+[C] do you?___
+[G] ~~~~~ It
+[C] goes like this, the
+[F] fourth, the [G] fifth, the
+[Am] minor fall__ the
+[F] major lift. The
+[G] baffled king, com-
+[Em] po-sing Ha-lle-
+[Am] lu-jah
+{end_of_verse}
+
+{start_of_chorus}
+[Am] ~~~ Ha-lle-
+[F] lu-jah__
+[F] ___   Ha-lle-
+[Am] lu-jah___
+[Am] ___ Ha-lle-
+[F] lu- jah___
+[F] ___  Ha-lle-
+[C] lu___
+[G] ___
+[C] jah.
+[G]
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+[C]
+[Am]
+[C]
+[Am]
+[F]
+[G]
+[C]
+[G]
+[C]
+[F]
+[Am]
+[F]
+[G]
+[Em]
+[Am]
+{end_of_verse}
