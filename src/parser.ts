@@ -1,19 +1,35 @@
 import { ChordSegment, LyricsLine, Measure, Metadata, PlainTextSegment, ScaleDegree, Song, SongSection } from './types';
 
 const metadataKeys = ['title', 'subtitle', 'artist', 'key', 'time', 'tempo'] as const;
+const builtInSectionKinds = new Set([
+  'verse',
+  'chorus',
+  'bridge',
+  'intro',
+  'outro',
+  'pre-chorus',
+  'solo',
+  'repeat',
+  'tag',
+  'coda',
+  'section',
+]);
 
 type MetadataKey = (typeof metadataKeys)[number];
 
 const metadataPattern = /^\{\s*([a-zA-Z]+)\s*:\s*(.*?)\s*\}$/;
-const sectionStartPattern = /^\{\s*(?:start_of_)?(verse|chorus|bridge|intro|outro|pre-chorus|solo|repeat|tag|coda|section)\s*(?:[:=]\s*(.*?)\s*)?\}$/i;
-const sectionEndPattern = /^\{\s*(?:end_of_)?(?:verse|chorus|bridge|intro|outro|pre-chorus|solo|repeat|tag|coda|section)\s*\}$/i;
-const sectionReferencePattern = /^\{\s*(verse|chorus|bridge|intro|outro|pre-chorus|solo|repeat|tag|coda)\s*\}$/i;
+const sectionStartPattern = /^\{\s*start_of_([a-zA-Z][a-zA-Z0-9_-]*)\s*(?:[:=]\s*(.*?)\s*)?\}$/i;
+const builtInSectionStartPattern = /^\{\s*([a-zA-Z][a-zA-Z0-9_-]*)\s*[:=]\s*(.*?)\s*\}$/i;
+const defaultSectionStartPattern = /^\{\s*(section)\s*\}$/i;
+const sectionEndPattern = /^\{\s*end_of_([a-zA-Z][a-zA-Z0-9_-]*)\s*\}$/i;
+const sectionReferencePattern = /^\{\s*([a-zA-Z][a-zA-Z0-9_-]*)\s*\}$/i;
 const commentPattern = /^(?:\s*[#;]|\s*\/\/)/;
 
 export function parseChordPro(source: string): Song {
   const metadata: Metadata = {};
   const sections: SongSection[] = [];
   let currentSection: SongSection = { name: 'Default', lines: [] };
+  const declaredSectionKinds = getDeclaredSectionKinds(source);
 
   const normalizeSectionName = (name: string) => name.trim() || 'Section';
 
@@ -60,8 +76,34 @@ export function parseChordPro(source: string): Song {
       continue;
     }
 
+    const sectionStartMatch = line.match(sectionStartPattern);
+    const builtInSectionStartMatch = line.match(builtInSectionStartPattern);
+    const sectionKind = sectionStartMatch?.[1]
+      ?? (builtInSectionStartMatch && builtInSectionKinds.has(builtInSectionStartMatch[1].toLowerCase())
+        ? builtInSectionStartMatch[1]
+        : undefined)
+      ?? line.match(defaultSectionStartPattern)?.[1];
+    if (sectionKind) {
+      addSection(currentSection);
+      currentSection = {
+        name: normalizeSectionName(sectionStartMatch?.[2] ?? builtInSectionStartMatch?.[2] ?? sectionKind),
+        kind: sectionKind.toLowerCase(),
+        lines: [],
+      };
+      continue;
+    }
+
+    const sectionEndMatch = line.match(sectionEndPattern);
+    if (sectionEndMatch) {
+      if (currentSection.kind?.toLowerCase() === sectionEndMatch[1].toLowerCase()) {
+        addSection(currentSection);
+        currentSection = { name: 'Default', lines: [] };
+      }
+      continue;
+    }
+
     const sectionReferenceMatch = line.match(sectionReferencePattern);
-    if (sectionReferenceMatch) {
+    if (sectionReferenceMatch && declaredSectionKinds.has(sectionReferenceMatch[1].toLowerCase())) {
       addSection(currentSection);
       const referenceKind = sectionReferenceMatch[1].toLowerCase();
       sections.push({
@@ -71,23 +113,6 @@ export function parseChordPro(source: string): Song {
         collapsedByDefault: true,
         referenceKind,
       });
-      currentSection = { name: 'Default', lines: [] };
-      continue;
-    }
-
-    const sectionStartMatch = line.match(sectionStartPattern);
-    if (sectionStartMatch) {
-      addSection(currentSection);
-      currentSection = {
-        name: normalizeSectionName(sectionStartMatch[2] ?? sectionStartMatch[1]),
-        kind: sectionStartMatch[1].toLowerCase(),
-        lines: [],
-      };
-      continue;
-    }
-
-    if (sectionEndPattern.test(line)) {
-      addSection(currentSection);
       currentSection = { name: 'Default', lines: [] };
       continue;
     }
@@ -117,6 +142,20 @@ export function parseChordPro(source: string): Song {
     metadata,
     sections: resolvedSections,
   };
+}
+
+function getDeclaredSectionKinds(source: string): Set<string> {
+  const sectionKinds = new Set(builtInSectionKinds);
+
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.replace(/^\uFEFF/, '');
+    const sectionStartMatch = line.match(sectionStartPattern);
+    if (sectionStartMatch) {
+      sectionKinds.add(sectionStartMatch[1].toLowerCase());
+    }
+  }
+
+  return sectionKinds;
 }
 
 function sectionMatchesReference(section: SongSection, referenceName: string): boolean {
