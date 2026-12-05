@@ -1,10 +1,10 @@
 {title: Heart of Gold}
 {artist: Neil Young}
-{key: G/Em}
+{key: G}
 {time: 4/4}
 {tempo: 84}
 
-{meta: form I/8 }
+{meta: form I/2 H/6 I/2 V1/6 C/8 H/6 I/2 V2/6 C/8 H/6 O/10 }
 
 {start_of_intro}
 [Em7]
@@ -20,8 +20,6 @@
 [D] [G]
 [Em] [C]
 [D] [G]
-[Em7]
-[D] [Em]
 {end_of_harm}
 
 {start_of_interlude: interlude}
@@ -30,8 +28,8 @@
 {end_of_interlude}
 
 {start_of_verse: Verse 1}
-[Em] I want to [C] live
-[D] I want to [G] give
+[Em] <1>I want to [C] <6>live
+[D] I want to [G] <3>give
 [Em] I've been a [C] miner for a
 [D] heart of [G] gold
 [Em] It's these [C] expressions
@@ -62,6 +60,17 @@
 {end_of_verse}
 
 {chorus}
+{harm}
 
 {start_of_outro}
+[Em7] Keep me searching for a
+[D] hear of [Em] gold
+[Em7] You keep me searching and I'm
+[D] growin' [Em] old
+[Em7] Keep me searching for a
+[D] hear of [Em] gold
+[Em] I've been a miner for a
+[G] heart of gold
+[C]
+[C] [G]
 {end_of_outro}
