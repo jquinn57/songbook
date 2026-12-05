@@ -1,0 +1,67 @@
+{title: Heart of Gold}
+{artist: Neil Young}
+{key: G/Em}
+{time: 4/4}
+{tempo: 84}
+
+{meta: form I/8 }
+
+{start_of_intro}
+[Em7]
+[D] [Em]
+[Em7]
+[D] [Em]
+{end_of_intro}
+
+{start_of_harm: Harmonica}
+[Em] [C]
+[D] [G]
+[Em] [C]
+[D] [G]
+[Em] [C]
+[D] [G]
+[Em7]
+[D] [Em]
+{end_of_harm}
+
+{start_of_interlude: interlude}
+[Em7]
+[D] [Em]
+{end_of_interlude}
+
+{start_of_verse: Verse 1}
+[Em] I want to [C] live
+[D] I want to [G] give
+[Em] I've been a [C] miner for a
+[D] heart of [G] gold
+[Em] It's these [C] expressions
+[D] I never [G] give
+{end_of_verse}
+
+{start_of_chorus}
+[Em] That keep me searching for a
+[G] heart of gold
+[C] and I'm getting old
+[C] [G]
+[Em]keep me searching for a
+[G] heart of gold
+[C] and I'm getting old
+[C] [G]
+{end_of_chorus}
+
+{harm}
+{interlude}
+
+{start_of_verse: Verse 2}
+[Em] I've been to [C] Hollywood,
+[D] I've been to [G] Redwood
+[Em] I've crossed the [C] ocean for a
+[D] heart of [G] gold
+[Em] I've been in [C] my mind,
+[D] it's such a [G] fine line
+{end_of_verse}
+
+{chorus}
+
+{start_of_outro}
+{end_of_outro}

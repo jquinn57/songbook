@@ -1,0 +1,21 @@
+{title: Heart of Gold}
+{artist: Neil Young}
+{key: G/Em}
+{time: 4/4}
+{tempo: 60}
+
+{meta: form I/8 }
+
+
+{start_of_intro}
+{end_of_intro}
+
+{start_of_verse: Verse 1}
+{end_of_verse}
+
+{start_of_chorus: Chorus 1}
+{end_of_chorus}
+
+
+{start_of_outro}
+{end_of_outro}
